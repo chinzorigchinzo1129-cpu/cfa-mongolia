@@ -34,7 +34,7 @@
     line-height: 1.55;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
-    padding-top: 46px; /* offset for fixed countdown bar; refined by JS */
+    padding-top: 0;
   }
 
   /* ========== HERO ========== */
@@ -2986,39 +2986,22 @@
 </head>
 <body>
 
-<!-- STICKY TOP COUNTDOWN BAR -->
-<a href="#payment" class="topbar-cd" id="topbarCd">
-  <span class="topbar-cd-inner">
-    <span class="topbar-cd-label"><span>Хямдрал дуусахад</span></span>
-    <span class="topbar-cd-timer">
-      <span class="tb-unit"><b id="tb-days">00</b><i>Өдөр</i></span>
-      <span class="tb-sep">:</span>
-      <span class="tb-unit"><b id="tb-hours">00</b><i>Цаг</i></span>
-      <span class="tb-sep">:</span>
-      <span class="tb-unit"><b id="tb-mins">00</b><i>Минут</i></span>
-      <span class="tb-sep">:</span>
-      <span class="tb-unit"><b id="tb-secs">00</b><i>Секунд</i></span>
-    </span>
-    <span class="topbar-cd-price"><em>−34%</em></span>
-  </span>
-</a>
-
 <!-- HERO -->
 <section class="hero">
   <nav class="nav">
     <div class="logo">CFA<span class="accent"> · Mongolia</span></div>
-    <div class="nav-meta">Бэлэн · 2026.06</div>
+    <div class="nav-meta">2027 хувилбар · Бэлэн</div>
   </nav>
 
   <div class="hero-content">
-    <div class="hero-eyebrow">CFA Level I</div>
+    <div class="hero-eyebrow">CFA Level I · 2027 Curriculum</div>
     <h1>
       Монгол хэл дээр<br>
       <span class="italic">CFA-ийн ном</span><br>
       <span class="underline">анх удаа бий боллоо.</span>
     </h1>
     <p class="hero-lead">
-      Бидний зүгээс CFA шалгалтанд бэлдэж буй Монгол ахан дүүсдээ зориулан CFA-ийн бүрэн номыг монгол хэл дээрээ бэлдэж, таны гар дээр хүргэхэд бэлэн боллоо.
+      Бидний зүгээс CFA шалгалтанд бэлдэж буй Монгол ахан дүүсдээ зориулан CFA-ийн бүрэн номыг монгол хэл дээрээ бэлдэж, таны гар дээр хүргэхэд бэлэн боллоо. <strong>2027 оны шинэ curriculum-аар шинэчлэгдсэн Level I ном гарлаа.</strong>
     </p>
     <div class="hero-cta-row">
       <a href="#free-preview" class="btn-primary">↓ Үнэгүй татаж үзэх</a>
@@ -3051,7 +3034,7 @@
       <span class="italic">бэлдэж байна вэ?</span>
     </h2>
     <p class="levels-lead">
-      Level I анх удаа Монгол хэл дээр. Level II, III тун удахгүй.
+      Level I-ийн 2027 оны шинэ хувилбар гарлаа. Level II, III тун удахгүй.
     </p>
 
     <div class="levels-grid">
@@ -3073,6 +3056,10 @@
           <div class="level-card-meta-row">
             <span class="label">Хэл</span>
             <span class="value">Монгол</span>
+          </div>
+          <div class="level-card-meta-row">
+            <span class="label">Curriculum</span>
+            <span class="value">2027</span>
           </div>
         </div>
         <div class="level-card-cta">
@@ -3153,29 +3140,6 @@
 
 <!-- LEVEL I CONTENT WRAPPER START -->
 <div id="level-1-content">
-
-<!-- COUNTDOWN — limited-time discount deadline -->
-<section class="countdown-section" id="countdown">
-  <div class="countdown-inner">
-    <div class="countdown-eyebrow">Хязгаарлагдмал хугацааны хямдрал</div>
-    <h2 class="countdown-title">Хямдрал <span class="italic">дуусахад</span></h2>
-    <p class="countdown-sub">2026 оны 9-р сарын 20-ны 23:59 хүртэл · бүх 10 сэдэв 34% хямдралтай</p>
-    <div class="countdown-grid">
-      <div class="countdown-cell"><span class="countdown-num" id="cd-days">00</span><span class="countdown-label">Өдөр</span></div>
-      <div class="countdown-cell"><span class="countdown-num" id="cd-hours">00</span><span class="countdown-label">Цаг</span></div>
-      <div class="countdown-cell"><span class="countdown-num" id="cd-mins">00</span><span class="countdown-label">Минут</span></div>
-      <div class="countdown-cell"><span class="countdown-num" id="cd-secs">00</span><span class="countdown-label">Секунд</span></div>
-    </div>
-    <div class="countdown-price">
-      <span class="countdown-price-old">290,000₮</span>
-      <span class="countdown-price-new">190,000₮</span>
-      <span class="countdown-price-discount">−34%</span>
-    </div>
-    <p class="countdown-sub" id="cd-expired" style="display:none; margin-top:24px; margin-bottom:0;">
-      Хямдралын хугацаа дууссан байна.
-    </p>
-  </div>
-</section>
 
 <!-- LEAD MAGNET — Excel + PDF free download (email gated) -->
 <section class="lead-magnet" id="free-formulas">
@@ -3805,7 +3769,7 @@
 })();
 </script>
 
-<!-- LEVEL SELECTOR + COUNTDOWN SCRIPT -->
+<!-- LEVEL SELECTOR SCRIPT -->
 <script>
   function selectLevel(level, evt) {
     if (evt) evt.preventDefault();
@@ -3818,22 +3782,19 @@
     if (clickedCard) clickedCard.classList.add('active');
 
     const levelOneContent = document.getElementById('level-1-content');
-    const countdown = document.getElementById('countdown');
     const comingSoonScreen = document.getElementById('coming-soon-screen');
 
     if (level === 1) {
       // Show all Level I content
       if (levelOneContent) levelOneContent.classList.remove('level-content-hidden');
-      if (countdown) countdown.classList.remove('level-content-hidden');
       if (comingSoonScreen) comingSoonScreen.classList.add('level-content-hidden');
       // Scroll to next section
       setTimeout(() => {
         document.querySelector('.problem')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 80);
     } else {
-      // Hide Level I content + countdown, show coming-soon screen
+      // Hide Level I content, show coming-soon screen
       if (levelOneContent) levelOneContent.classList.add('level-content-hidden');
-      if (countdown) countdown.classList.add('level-content-hidden');
       if (comingSoonScreen) comingSoonScreen.classList.remove('level-content-hidden');
 
       const tag = document.getElementById('cs-tag');
@@ -3922,87 +3883,10 @@
 })();
 </script>
 
-<!-- COUNTDOWN TIMER -->
-<script>
-(function() {
-  // Хямдрал дуусах хугацаа — 2026.09.20 23:59:59 (Улаанбаатар, UTC+8)
-  var deadline = new Date('2026-09-20T23:59:59+08:00').getTime();
-
-  // ---- offset page content for the fixed top bar ----
-  var bar = document.getElementById('topbarCd');
-  function applyOffset() {
-    if (bar) document.body.style.paddingTop = bar.offsetHeight + 'px';
-  }
-  applyOffset();
-  window.addEventListener('resize', applyOffset);
-  window.addEventListener('load', applyOffset);
-
-  var elDays = document.getElementById('cd-days');
-  var elHours = document.getElementById('cd-hours');
-  var elMins = document.getElementById('cd-mins');
-  var elSecs = document.getElementById('cd-secs');
-  var grid = document.querySelector('#countdown .countdown-grid');
-  var expired = document.getElementById('cd-expired');
-
-  // top bar cells
-  var tbDays = document.getElementById('tb-days');
-  var tbHours = document.getElementById('tb-hours');
-  var tbMins = document.getElementById('tb-mins');
-  var tbSecs = document.getElementById('tb-secs');
-
-  function pad(n) { return (n < 10 ? '0' : '') + n; }
-
-  function setCell(el, val, animate) {
-    if (!el) return;
-    var str = pad(val);
-    if (el.textContent !== str) {
-      el.textContent = str;
-      if (animate) {
-        el.classList.remove('tick');
-        void el.offsetWidth; // reflow — restart animation
-        el.classList.add('tick');
-      }
-    }
-  }
-
-  function tick() {
-    var diff = deadline - Date.now();
-
-    if (diff <= 0) {
-      [elDays, elHours, elMins, elSecs].forEach(function(el) { setCell(el, 0, false); });
-      [tbDays, tbHours, tbMins, tbSecs].forEach(function(el) { setCell(el, 0, false); });
-      if (grid) grid.style.opacity = '0.4';
-      if (expired) expired.style.display = 'block';
-      if (bar) bar.classList.add('expired');
-      clearInterval(timer);
-      return;
-    }
-
-    var s = Math.floor(diff / 1000);
-    var days = Math.floor(s / 86400);
-    var hours = Math.floor((s % 86400) / 3600);
-    var mins = Math.floor((s % 3600) / 60);
-    var secs = s % 60;
-
-    setCell(elDays, days, true);
-    setCell(elHours, hours, true);
-    setCell(elMins, mins, true);
-    setCell(elSecs, secs, true);
-
-    setCell(tbDays, days, false);
-    setCell(tbHours, hours, false);
-    setCell(tbMins, mins, false);
-    setCell(tbSecs, secs, false);
-  }
-
-  tick();
-  var timer = setInterval(tick, 1000);
-})();
-</script>
 
 <!-- FOOTER -->
 <footer class="footer">
-  <p>CFA <span class="accent">·</span> Mongolia · Монгол хэл дээр анх удаа · 2026</p>
+  <p>CFA <span class="accent">·</span> Mongolia · Монгол хэл дээр анх удаа · 2027</p>
 </footer>
 
 </body>
